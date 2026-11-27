@@ -3,4 +3,4 @@
 # Mache diese Klassen "nach aussen" sichtbar.
 # für alles, was hier steht reicht in anderen Scripten:
 #      from basic.jython.jazkernel import *
-from pyz.HelloSrcPYZ import HelloSrcPYZ
+from jyz.HelloSrcPYZ import HelloSrcPYZ

@@ -2,6 +2,10 @@
 Java mit Python - Jython
 Wichtig: Jython 2.7 funktioniert nur mit Python 2.<BR>
 <BR>
+Konvention:<BR>
+Scripte, die mit Jython gestartet werden sollen, enden mit JYZ.<BR>
+Scripte, die mit Python gestartet werden sollen, endem mit PYZ.<BR>
+<BR>
 Als Prototyp gibt es hier einen JavaClassPathLoaderJYZ,<BR>
 der unter Eclipse die benötigten Java-Bibliotheken von im lokalen Repository liegenden Java-Projekte erfasst<BR>
 und in den Python-Path lädt.<BR>
@@ -15,10 +19,11 @@ Wenn man mit Python Packages arbeitet und Java Klassen einbindet,<BR>
 dann gibt es sogar einen Namenskonflikt, wenn die Klassen unterschiedlich heissen.<BR>
 Damit das nicht geschieht müssen die Package-Pfade unterschiedlich lauten.<BR>
 <BR>
-Bei meinem Java - Z-Kernel wurde schon seit jeher in den Package - Pfad<BR>
-ein zBasic eingebaut.<BR>
-Diesen Pfadteil nehme ich nun und werde bei den Jython Projekten<BR>
-ein jyzBasic verwenden.<BR>
+Daher werden bei den Jython Projekten<BR>
+ein jyz Package als Einstieg verwenden.<BR>
+<BR>
+Projekte, die dieses Projekt einbinden dürfen aber selbst nicht ein jyz-Package in den Sourcefoldern (src, test, tryout) haben.<BR>
+sonst wird dort angefangen zu suchen und es wird schon das "basic" Package nicht gefunden.
 
 
 
