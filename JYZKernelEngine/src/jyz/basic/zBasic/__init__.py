@@ -4,3 +4,5 @@
 # für alles, was hier steht reicht in anderen Scripten:
 #      from basic.jython.jazkernel import *
 #from jyz.basic.jyzBasic.reflection.ReflectCodeJYZ import ReflectCodeJYZ
+
+from jyz.basic.zBasic.DummyTryoutObjectJYZ import DummyTryoutObjectJYZ
