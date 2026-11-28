@@ -31,7 +31,7 @@ class JythonKernelJYZ(object):
         # workspace-relative classpath files.
         self.sWorkspace = sWorkspace or os.environ.get("MY_DATA")
         if not self.sWorkspace:
-            raise Exception("Umgebungsvariable MY_DATA nicht gesetzt!")
+            raise Exception("Workspace nicht explizit übergeben und die alternative Umgebungsvariable MY_DATA nicht gesetzt!")
         self.sWorkspace = os.path.abspath(self.sWorkspace)
 
         from JavaClasspathLoaderJYZ import JavaClasspathLoaderJYZ
@@ -49,6 +49,8 @@ class JythonKernelJYZ(object):
             raise ValueError("Projektname darf nicht leer sein!")
         if not sProjectPath:
             raise ValueError("Projektpfad darf nicht leer sein!")
+        if not os.path.isabs(sProjectPath) and not sProjectPath.endswith("\\" + sProjectName):
+            sProjectPath = sProjectPath + "\\" + sProjectName
         self.dProject[sProjectName] = sProjectPath
         return True
 
@@ -56,8 +58,16 @@ class JythonKernelJYZ(object):
         if sProjectName not in self.dProject:
             raise KeyError("Projekt nicht registriert: " + str(sProjectName))
         sProjectPath = self.dProject[sProjectName]
+        return sProjectPath
+        
+    def getProjectPathRouteForProject(self, sProjectName):
+        if sProjectName not in self.dProject:
+            raise KeyError("Projekt nicht registriert: " + str(sProjectName))
+        
+        sProjectPath = self.getProjectPathForProject(sProjectName)
+        #sProjectPath = self.dProject[sProjectName]
         if not os.path.isabs(sProjectPath):
-            # TODOGOON20261115 #Ermittle die Anzahl der zurückzugehenden Verzeichnisse automatisch
+            #Ermittle die Anzahl der zurückzugehenden Verzeichnisse automatisch
             '''           
             Erst aus dem Projekt zurück zum Root (Das ist der Root des Repositories)
             Wichtig: Ausgangslage ist das Verzeichnis, in dem die .py Datei liegt, in welcher über den Code die Java klassen importiert werden sollen, Z.B.
@@ -70,7 +80,6 @@ class JythonKernelJYZ(object):
                 oJythonKernel.loadProjectPaths()
               
             
-            
             Also, die .py Datei liegt hier:
                 C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\tryout\PYZKernelEngineJAZ\tryout04_LogZZZ.py
                 Das sind 3 Ebenen bis zm Eclipse "repository Base" Verzeichnis
@@ -80,23 +89,24 @@ class JythonKernelJYZ(object):
             Mache ähnliches ins JavaClasspathLoader.py:
             
                 def getBasePathOffset(self):
-                    # TODOGOON20261109 depth ausrechnen
-                    depth=5
+                    #depth ausrechnen
+                    #depth=7
+                    depth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sRepoPath)
                     return depth
 
             '''
             
-            # Woher kommt der RepoBasis-Pfad?
+            # Woher kommt der RepoBasis-Pfad? An Ende aus einer Umgebungsvariablen, gesetzt beim EclipseStart
             #sProjectPathRepo = r"C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2"
             sPathRepo = ConfigKernelJYZ.getPathRepositoryLocal();
             
             # sFilePathTotal  =  r"C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\tryout\PYZKernelEngineJAZ\tryout04_LogZZZ.py"
            
             # Nein, es ist nicht der Pfad der Datei, die den import macht, sondern
-            # Der Pfad zu dieser Datei, in der wir gerade sind:            
+            # Der Pfad zu dieser Datei, in der wir gerade sind (also Variante b):            
             #print "\nstatischer Pfad:"
             #print 'Variante a:         ', r"C:\HIS-Workspace\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\tryout\PYZKernelEngineJAZ\tryout04_LogZZZ.py"
-            #print 'Variante b:         ', r"C:\HIS-Workspace\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\src\basic\jython\jazkernel\JythonKernelZZZ.py"
+            #print 'Variante b:         ', r"C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine\src\jyz\basic\jython\jazkernel\JythonKernelJYZ.py"
             
             
             print '----------------------------------------------'          
@@ -115,23 +125,23 @@ class JythonKernelJYZ(object):
             print "errechneter Pfad:"            
             print 'os.getenv("sRLZZZ"):  ', sPathRepo 
             print 'erechnetes Projekt:   ', sProjectNameComputed 
-            print 'repo + Projekt:       ', sPathRepoProject         
-            print "statischer Pfad:"
-            print 'zum Vergleich:        ', r"C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Tryout_Jython_Python2"            
+            print 'repo + Projekt:       ', sPathRepoProject                 
             print '----------------------------------------------'
+            print ''
+            print 'Berechne die Anzahl der Verzeichnisse der aktuellen Datei bis zur Repo Ebene.'
+            print 'Daraus ergibt sich die Anzahl der .. Verzeichnisse, die man im String zurückgehen muss.'
             
-          
             #iPackageDepth = ReflectCodeZZZ.computePackageDepth(sFilePathTotal, sProjectPath)
             #print "Pakettiefe: %s" %iPackageDepth
                   
-           
             iWorkspaceDepth = ReflectCodeJYZ.computWorkspaceDepth(sFilePathTotal, sPathRepoProject)
-            print "Workspacetiefe immer um 1 erhöht: %s" %iWorkspaceDepth
+            print "Workspacetiefe immer um 1 höher als Pakettiefe: %s" %iWorkspaceDepth
+            print '----------------------------------------------'
             
+            #Rechne nun die Anzahl der ".." Ebenen aus und setze sie vor dem Projektpfad
             saPathOffset = ArrayUtilJYZ.createArray("..", iWorkspaceDepth)
             sPackageDepth = StringArrayJYZ.implode(saPathOffset, "\\")
-
-            #sProjectPath = os.path.join("..","..", sProjectPath) 
+            
             sProjectPath = os.path.join(sPackageDepth, sProjectPath)
             
         #Merke: Das entfernt redundante Pfadbestandteile und .. also nicht: return os.path.abspath(sProjectPath)
@@ -145,10 +155,12 @@ class JythonKernelJYZ(object):
         return iCount
 
     def loadProjectPath(self, sProjectName):
-         # holen aus dem Dictionary für den sProjectName den definierten sPrjectPath
-        sProjectPath = self.getProjectPathForProject(sProjectName)
+        # holen aus dem Dictionary für den sProjectName den definierten sPrjectPath
+        # Der Projektpfad ist dann schon mit den "Pfaden zurück" angereichert.
+        # sProjectPath = os.path.join("..", "..", sProjectPath) 
+        sProjectPath = self.getProjectPathRouteForProject(sProjectName)
         
-        #sProjectPath = os.path.join("..", "..", sProjectPath) 
+       
         
         # Load compiled project classes and the three generated dependency lists.
         

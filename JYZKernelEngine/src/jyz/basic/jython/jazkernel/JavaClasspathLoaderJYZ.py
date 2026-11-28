@@ -218,7 +218,7 @@ class JavaClasspathLoaderJYZ(object):
     
         depth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sRepoPath)
         
-        #depth=6
+        #depth=7
         return depth
         
     def getBasePathOffsetString(self):

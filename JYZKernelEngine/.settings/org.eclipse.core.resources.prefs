@@ -1,6 +1,7 @@
 eclipse.preferences.version=1
 encoding//src/jyz/HelloSrcPYZ.py=utf-8
 encoding//src/jyz/__init__.py=utf-8
+encoding//src/jyz/basic/jython/jazkernel/JavaClasspathLoaderJYZ.py=utf-8
 encoding//src/jyz/basic/jython/jazkernel/JythonKernelJYZ.py=utf-8
 encoding//src/jyz/basic/jython/jazkernel/__init__.py=utf-8
 encoding//src/jyz/basic/zBasic/DummyTryoutObjectJYZ.py=utf-8
