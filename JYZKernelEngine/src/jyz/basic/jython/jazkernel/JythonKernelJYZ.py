@@ -91,7 +91,7 @@ class JythonKernelJYZ(object):
                 def getBasePathOffset(self):
                     #depth ausrechnen
                     #depth=7
-                    depth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sRepoPath)
+                    depth = ReflectWorkspaceJYZ.computePackageDepth(sFilePathTotal, sRepoPath)
                     return depth
 
             '''
@@ -112,20 +112,25 @@ class JythonKernelJYZ(object):
             print '----------------------------------------------'          
             print "\n----- Pfadvergleich: Pfad zur eigenen Datei -----"
             print "errechneter Pfad:"
-            print 'File name :           ', os.path.basename(__file__)
-            print 'Directory Name:       ', os.path.dirname(__file__)
-            print 'abspath(__file__):    ', os.path.abspath(__file__)
-            print 'Local Repository:     ', sPathRepo
+            print 'File name :                ', os.path.basename(__file__)
+            print 'Directory Name:            ', os.path.dirname(__file__)
+            print 'abspath(__file__):         ', os.path.abspath(__file__)
+            print 'Local Repository:          ', sPathRepo
             
             sFilePathTotal = os.path.abspath(__file__)
-            sProjectNameComputed = FileEasyJYZ.extract_directory_first_byDirectoryPath(sFilePathTotal, sPathRepo);
-            sPathRepoProject = os.path.join(sPathRepo,sProjectNameComputed)
+            #sProjectRepoNameComputed = FileEasyJYZ.extract_directory_firstBehind_byDirectoryPath(sFilePathTotal, sPathRepo)
+            sProjectRepoNameComputed = ReflectWorkspaceJYZ.computeRepoProjectName(sFilePathTotal)
+            #sProjectPathComputed = FileEasyJYZ.extract_path_behind_byDirectoryPath(sFilePathTotal, sPathRepo)
+            sProjectPathComputed = ReflectWorkspaceJYZ.computeProjectPath(sFilePathTotal)
+            sProjectNameComputed = StringJYZ.right(sProjectPathComputed, "\\", False)
+            sPathRepoProject = os.path.join(sPathRepo,sProjectPathComputed)
             
             print "\n----- Pfadvergleich: Pfad zum Repository Verzeichnis PLUS Projekt -----"
             print "errechneter Pfad:"            
-            print 'os.getenv("sRLZZZ"):  ', sPathRepo 
-            print 'erechnetes Projekt:   ', sProjectNameComputed 
-            print 'repo + Projekt:       ', sPathRepoProject                 
+            print 'os.getenv("sRLZZZ"):        ', sPathRepo
+            print 'errechnets Repo Projekt:    ', sProjectRepoNameComputed 
+            print 'erechnetes Eclipse Projekt: ', sProjectNameComputed 
+            print 'repo + Projekt:             ', sPathRepoProject                 
             print '----------------------------------------------'
             print ''
             print 'Berechne die Anzahl der Verzeichnisse der aktuellen Datei bis zur Repo Ebene.'
@@ -134,7 +139,7 @@ class JythonKernelJYZ(object):
             #iPackageDepth = ReflectCodeZZZ.computePackageDepth(sFilePathTotal, sProjectPath)
             #print "Pakettiefe: %s" %iPackageDepth
                   
-            iWorkspaceDepth = ReflectCodeJYZ.computWorkspaceDepth(sFilePathTotal, sPathRepoProject)
+            iWorkspaceDepth = ReflectWorkspaceJYZ.computWorkspaceDepth(sFilePathTotal, sPathRepoProject)
             print "Workspacetiefe immer um 1 höher als Pakettiefe: %s" %iWorkspaceDepth
             print '----------------------------------------------'
             

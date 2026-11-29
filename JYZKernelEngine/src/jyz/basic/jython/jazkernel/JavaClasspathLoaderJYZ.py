@@ -216,7 +216,7 @@ class JavaClasspathLoaderJYZ(object):
         sFilePathTotal = os.path.abspath(__file__)        
         sRepoPath = self.getRepoPath()
     
-        depth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sRepoPath)
+        depth = ReflectWorkspaceJYZ.computePackageDepth(sFilePathTotal, sRepoPath)
         
         #depth=7
         return depth

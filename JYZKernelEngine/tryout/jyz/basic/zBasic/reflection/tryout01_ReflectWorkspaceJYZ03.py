@@ -8,31 +8,35 @@ Created on 15.11.2026
 
 import os
 from jyz.basic.zBasic.reflection import *
-from jyz.basic.zBasic.util.file import *
 
 
 print('File name :        ', os.path.basename(__file__))
 print('Directory Name:    ', os.path.dirname(__file__))
 print('absPath():         ', os.path.abspath(__file__))
 
-#sProjectPath = r"C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2"
-sRepoPath = os.getenv("sRLZZZ")
-print('sRepoPath (sRLZZZ): ', sRepoPath )
-
 #sFilePathTotal = r"C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2\tryout\PYZKernelEngineJAZ\tryout04_LogZZZ.py"
 sFilePathTotal=os.path.abspath(__file__)
 print('sFilePathTotal:      ', sFilePathTotal)
 
-sProjectDirectory = FileEasyJYZ.extract_directory_first_byDirectoryPath(sFilePathTotal, sRepoPath)
+#sProjectPath = r"C:\1fgl\repo\EclipseOxygen_V02\Tryout_Jython_Python2"
+sRepoPath = os.getenv("sRLZZZ")
+print('sRepoPath (sRLZZZ): ', sRepoPath )
+
+sProjectDirectory = "Project_JYZKernelEngine"
 print('sProjectDirectory:  ', sProjectDirectory )
 
-sProjectName = FileEasyJYZ.extract_directory_first_byDirectoryPath(sFilePathTotal, sRepoPath + "\\" + sProjectDirectory)
+sProjectName = "JYZKernelEngine"
 print('sProjectName:  ', sProjectName )
+
+
 
 sProjectPath = sRepoPath + "\\" + sProjectDirectory + "\\" + sProjectName
 print('sProjectPath:  ', sProjectPath )
 
-iPackageDepth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sProjectPath)
+
+
+
+iPackageDepth = ReflectWorkspaceJYZ.computePackageDepth(sFilePathTotal, sProjectPath)
 
 # Kommt sauber beim python run als Ausdruck heraus 
 # print("Pakettiefe: ", iDirectoryDepth)

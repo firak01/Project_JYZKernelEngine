@@ -24,7 +24,7 @@ class FileEasyJYZ(object):
     
     # Hier aber besser (auch weil Java ähnlicher) mit dem Decorator zu arbeiten
     @staticmethod    
-    def extract_directory_first_byDirectoryPath(sFilePathTotal, sFilePathPrefix):
+    def extract_directory_firstBehind_byDirectoryPath(sFilePathTotal, sFilePathPrefix):
         """
         Hole das erste Verzeichnis nach dem angegebenen Pfad.
         """
@@ -35,9 +35,39 @@ class FileEasyJYZ(object):
         sDelimiter="\\"
         aParts = sRemaining.split(sDelimiter)
 
-        # Das zweite Element zurückgeben
+        # Das erste richtige Element zurückgeben
+        # irgendwie ist das erste Element 'str:', darum nicht 0 sondern index 1
         if len(aParts) >= 2:
             return aParts[1]
 
         return None
+    
+    # Hier aber besser (auch weil Java ähnlicher) mit dem Decorator zu arbeiten
+    @staticmethod    
+    def extract_path_behind_byDirectoryPath(sFilePathTotal, sFilePathPrefix):
+        """
+        Hole die Verzeichnisse nach dem angegebenen Pfad.
+        """
+        sReturn = None
+        
+        # Gemeinsamen Anfang entfernen
+        # sRemaining = sFilePathTotal[len(sFilePathPrefix):]
+        sRemaining = sFilePathTotal.lstrip(sFilePathPrefix)
+
+        # Am Trennzeichen aufteilen
+        sDelimiter="\\"
+        aParts = sRemaining.split(sDelimiter)
+
+        # Den zusammengesetzten Pfad der übrigen Pfadelemente zurückgeben.  
+        if len(aParts) >= 1:
+            icount=0
+            for sPart in aParts:
+                if(icount>=1):
+                    sReturn = sReturn + "\\" + sPart
+                else:
+                    sReturn = sPart
+                                         
+                icount+=1
+           
+        return sReturn
     

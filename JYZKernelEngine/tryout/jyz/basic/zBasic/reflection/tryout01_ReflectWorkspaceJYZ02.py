@@ -14,7 +14,7 @@ print('sFilePathTotal:      ', sFilePathTotal)
 sProjectPath =   r"C:\1fgl\repo\EclipseOxygen\Project_JYZKernelEngine\JYZKernelEngine"
 print('sProjectPath:  ', sProjectPath )
 
-iPackageDepth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sProjectPath)
+iPackageDepth = ReflectWorkspaceJYZ.computePackageDepth(sFilePathTotal, sProjectPath)
 
 # Kommt sauber beim python run als Ausdruck heraus 
 # print("Pakettiefe: ", iDirectoryDepth)

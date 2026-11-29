@@ -7,6 +7,7 @@ Created on 15.11.2026
 '''
 
 import os
+from jyz.basic.zBasic.reflection import *
 
 
 # Hier käme die vor der Klasse definerte Methode hin, die dann zur staticMethod wird, bei der Methodic mit staticmethod(computePackageDepth)
@@ -26,7 +27,7 @@ class ReflectCodeJYZ(object):
     
     # Hier aber besser (auch weil Java ähnlicher) mit dem Decorator zu arbeiten
     @staticmethod    
-    def computePackageDepth(sFilePathTotal, sProjectPath):
+    def dummy01(sFilePathTotal, sProjectPath):
         """
         Berechnet die Verzeichnistiefe einer Python-Datei
         relativ zum Projektverzeichnis.
@@ -44,8 +45,8 @@ class ReflectCodeJYZ(object):
         return len(sDirectory.split(os.sep))
     
     @staticmethod
-    def computWorkspaceDepth(sFilePathTotal, sProjectPath):
-        iPackageDepth = ReflectCodeJYZ.computePackageDepth(sFilePathTotal, sProjectPath)
+    def dummy02(sFilePathTotal, sProjectPath):
+        iPackageDepth = ReflectWorkspaceJYZ.computePackageDepth(sFilePathTotal, sProjectPath)
         iPackageDepth += 1
         return iPackageDepth
     
