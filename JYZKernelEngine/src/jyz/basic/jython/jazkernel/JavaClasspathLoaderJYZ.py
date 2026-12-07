@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 '''
-JavaClasspathLoader.py
+JavaClasspathLoaderJYZ.py
 
 Zentrale Verwaltung des Java-Classpaths für Jython 2.7.
 Relative Pfade beziehen sich auf das Verzeichnis
@@ -14,9 +14,8 @@ Created on 05.11.2026
 
 import os
 import sys
-from jyz.basic.zBasic.reflection import *
-from sys import getBaseProperties
 from jyz.basic.jython.jazkernel.ConfigKernelJYZ import ConfigKernelJYZ
+from jyz.basic.zBasic.reflection import *
 
 
 
